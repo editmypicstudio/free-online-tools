@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Online Tools</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f4f6fb;color:#172033}
+header{background:linear-gradient(135deg,#4f46e5,#9333ea);color:white;padding:28px 16px;text-align:center}
+header h1{margin:0 0 8px;font-size:28px}header p{margin:0;font-size:14px}
+.wrap{max-width:1000px;margin:auto;padding:18px}
+#search{width:100%;padding:14px;border:1px solid #ccd2e0;border-radius:12px;font-size:16px;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.card{background:white;border-radius:14px;padding:16px;box-shadow:0 3px 14px #17203312}
+.card h2{font-size:18px;margin:0 0 12px;color:#4338ca}
+input,textarea,select{width:100%;padding:10px;margin:5px 0;border:1px solid #cbd2e1;border-radius:8px;font-size:15px}
+textarea{min-height:78px;resize:vertical}
+button{background:#4f46e5;color:white;border:0;border-radius:8px;padding:10px 13px;margin-top:7px;font-weight:bold}
+.out{margin-top:10px;padding:10px;background:#eef2ff;border-radius:8px;overflow-wrap:anywhere;min-height:38px;font-size:14px}
+small{color:#64748b}footer{text-align:center;padding:24px;color:#64748b;font-size:13px}
+</style>
+</head>
+<body>
+<header><h1>Free Online Tools</h1><p>30 useful tools — free, simple and easy to use</p></header>
+<main class="wrap">
+<input id="search" placeholder="Search tools..." oninput="filterTools()">
+<div class="grid" id="grid">
+<section class="card" data-name="age calculator"><h2>1. Age Calculator</h2><input type="date" id="dob"><button onclick="ageCalc()">Calculate age</button><div class="out" id="ageOut">Your age will appear here.</div></section>
+<section class="card" data-name="emi calculator"><h2>2. EMI Calculator</h2><input id="loan" type="number" placeholder="Loan amount (₹)"><input id="rate" type="number" placeholder="Annual interest (%)"><input id="months" type="number" placeholder="Months"><button onclick="emiCalc()">Calculate EMI</button><div class="out" id="emiOut"></div></section>
+<section class="card" data-name="gst calculator"><h2>3. GST Calculator</h2><input id="gstAmount" type="number" placeholder="Amount (₹)"><select id="gstRate"><option value="5">GST 5%</option><option value="12">GST 12%</option><option value="18" selected>GST 18%</option><option value="28">GST 28%</option></select><button onclick="gstCalc()">Calculate GST</button><div class="out" id="gstOut"></div></section>
+<section class="card" data-name="percentage calculator"><h2>4. Percentage Calculator</h2><input id="p1" type="number" placeholder="What is the value?"><input id="p2" type="number" placeholder="Out of how much?"><button onclick="show('pOut', num(p1.value)/num(p2.value)*100+'%')">Calculate</button><div class="out" id="pOut"></div></section>
+<section class="card" data-name="discount calculator"><h2>5. Discount Calculator</h2><input id="dPrice" type="number" placeholder="Original price"><input id="dPercent" type="number" placeholder="Discount %"><button onclick="discountCalc()">Calculate</button><div class="out" id="dOut"></div></section>
+<section class="card" data-name="simple interest calculator"><h2>6. Simple Interest</h2><input id="siP" type="number" placeholder="Principal"><input id="siR" type="number" placeholder="Annual rate %"><input id="siT" type="number" placeholder="Years"><button onclick="simpleCalc()">Calculate</button><div class="out" id="siOut"></div></section>
+<section class="card" data-name="compound interest calculator"><h2>7. Compound Interest</h2><input id="ciP" type="number" placeholder="Principal"><input id="ciR" type="number" placeholder="Annual rate %"><input id="ciT" type="number" placeholder="Years"><button onclick="compoundCalc()">Calculate</button><div class="out" id="ciOut"></div></section>
+<section class="card" data-name="date difference calculator"><h2>8. Date Difference</h2><input id="dateA" type="date"><input id="dateB" type="date"><button onclick="dateDiff()">Find days</button><div class="out" id="dateOut"></div></section>
+<section class="card" data-name="add days date calculator"><h2>9. Add Days to Date</h2><input id="baseDate" type="date"><input id="addDays" type="number" placeholder="Number of days"><button onclick="addDate()">Calculate date</button><div class="out" id="addOut"></div></section>
+<section class="card" data-name="word counter"><h2>10. Word Counter</h2><textarea id="wordText" placeholder="Type or paste text..." oninput="wordCount()"></textarea><div class="out" id="wordOut">0 words</div></section>
+<section class="card" data-name="character counter"><h2>11. Character Counter</h2><textarea id="charText" placeholder="Type or paste text..." oninput="charCount()"></textarea><div class="out" id="charOut">0 characters</div></section>
+<section class="card" data-name="uppercase lowercase case converter"><h2>12. Case Converter</h2><textarea id="caseText" placeholder="Enter text..."></textarea><button onclick="show('caseOut',caseText.value.toUpperCase())">UPPERCASE</button><button onclick="show('caseOut',caseText.value.toLowerCase())">lowercase</button><div class="out" id="caseOut"></div></section>
+<section class="card" data-name="remove extra spaces"><h2>13. Remove Extra Spaces</h2><textarea id="spaceText" placeholder="Enter text..."></textarea><button onclick="show('spaceOut',spaceText.value.trim().replace(/\s+/g,' '))">Remove spaces</button><div class="out" id="spaceOut"></div></section>
+<section class="card" data-name="reverse text"><h2>14. Reverse Text</h2><input id="reverseText" placeholder="Enter text"><button onclick="show('reverseOut',[...reverseText.value].reverse().join(''))">Reverse</button><div class="out" id="reverseOut"></div></section>
+<section class="card" data-name="url encoder decoder"><h2>15. URL Encoder / Decoder</h2><textarea id="urlText" placeholder="Enter text or encoded URL"></textarea><button onclick="show('urlOut',encodeURIComponent(urlText.value))">Encode</button><button onclick="decodeUrl()">Decode</button><div class="out" id="urlOut"></div></section>
+<section class="card" data-name="base64 encoder decoder"><h2>16. Base64 Encoder / Decoder</h2><textarea id="b64Text" placeholder="Enter text or Base64"></textarea><button onclick="b64Encode()">Encode</button><button onclick="b64Decode()">Decode</button><div class="out" id="b64Out"></div></section>
+<section class="card" data-name="password generator"><h2>17. Password Generator</h2><input id="passLen" type="number" value="12" min="6" max="64" placeholder="Length"><button onclick="makePassword()">Generate</button><div class="out" id="passOut"></div></section>
+<section class="card" data-name="qr code generator"><h2>18. QR Code Generator</h2><input id="qrText" placeholder="Enter text or website link"><button onclick="makeQR()">Generate QR</button><div class="out" id="qrOut">QR code will appear here.</div></section>
+<section class="card" data-name="length converter"><h2>19. Length Converter</h2><input id="lenVal" type="number" placeholder="Value"><select id="lenUnit"><option value="m">Metres</option><option value="km">Kilometres</option><option value="cm">Centimetres</option><option value="mi">Miles</option></select><button onclick="lengthConvert()">Convert to metres</button><div class="out" id="lenOut"></div></section>
+<section class="card" data-name="weight converter"><h2>20. Weight Converter</h2><input id="wtVal" type="number" placeholder="Value"><select id="wtUnit"><option value="kg">Kilograms</option><option value="g">Grams</option><option value="lb">Pounds</option></select><button onclick="weightConvert()">Convert to kg</button><div class="out" id="wtOut"></div></section>
+<section class="card" data-name="temperature converter"><h2>21. Temperature Converter</h2><input id="tempVal" type="number" placeholder="Value"><select id="tempUnit"><option value="c">Celsius to Fahrenheit</option><option value="f">Fahrenheit to Celsius</option></select><button onclick="tempConvert()">Convert</button><div class="out" id="tempOut"></div></section>
+<section class="card" data-name="speed converter"><h2>22. Speed Converter</h2><input id="speedVal" type="number" placeholder="Kilometres per hour"><button onclick="show('speedOut',(num(speedVal.value)/3.6).toFixed(2)+' metres/second')">Convert to m/s</button><div class="out" id="speedOut"></div></section>
+<section class="card" data-name="data storage converter"><h2>23. Data Storage Converter</h2><input id="dataVal" type="number" placeholder="Value in MB"><button onclick="show('dataOut',(num(dataVal.value)/1024).toFixed(4)+' GB')">Convert MB to GB</button><div class="out" id="dataOut"></div></section>
+<section class="card" data-name="number rounder"><h2>24. Number Rounder</h2><input id="roundVal" type="number" step="any" placeholder="Enter number"><input id="roundPlaces" type="number" value="2" min="0" max="10" placeholder="Decimal places"><button onclick="show('roundOut',num(roundVal.value).toFixed(Math.max(0,Math.min(10,num(roundPlaces.value)))))">Round number</button><div class="out" id="roundOut"></div></section>
+<section class="card" data-name="average calculator"><h2>25. Average Calculator</h2><input id="avgVals" placeholder="Numbers separated by commas"><button onclick="averageCalc()">Calculate average</button><div class="out" id="avgOut"></div></section>
+<section class="card" data-name="ratio simplifier"><h2>26. Ratio Simplifier</h2><input id="ratioA" type="number" placeholder="First number"><input id="ratioB" type="number" placeholder="Second number"><button onclick="ratioCalc()">Simplify</button><div class="out" id="ratioOut"></div></section>
+<section class="card" data-name="roman numeral converter"><h2>27. Roman Numeral Converter</h2><input id="romanVal" type="number" min="1" max="3999" placeholder="Number 1–3999"><button onclick="romanCalc()">Convert</button><div class="out" id="romanOut"></div></section>
+<section class="card" data-name="text to speech"><h2>28. Text to Speech</h2><textarea id="speechText" placeholder="Enter text..."></textarea><button onclick="speakText()">Speak</button><button onclick="speechSynthesis.cancel()">Stop</button><div class="out">Uses your browser's speech feature.</div></section>
+<section class="card" data-name="notepad"><h2>29. Quick Notepad</h2><textarea id="noteText" placeholder="Write a note here..."></textarea><button onclick="show('noteOut','Note is ready. Copy it before leaving this page.')">Done</button><div class="out" id="noteOut">Notes stay in this page only.</div></section>
+<section class="card" data-name="random number generator"><h2>30. Random Number Generator</h2><input id="randMin" type="number" placeholder="Minimum" value="1"><input id="randMax" type="number" placeholder="Maximum" value="100"><button onclick="randomCalc()">Generate</button><div class="out" id="randOut"></div></section>
+</div>
+</main>
+<footer>Free Online Tools · Simple tools that run in your browser</footer>
+<script>
+function num(v){return Number(v)||0}function show(id,v){document.getElementById(id).textContent=v}
+function money(v){return '₹'+Number(v).toLocaleString('en-IN',{maximumFractionDigits:2})}
+function ageCalc(){if(!dob.value)return show('ageOut','Please select your date of birth.');let b=new Date(dob.value),n=new Date();let y=n.getFullYear()-b.getFullYear(),m=n.getMonth()-b.getMonth(),d=n.getDate()-b.getDate();if(d<0){m--;d+=new Date(n.getFullYear(),n.getMonth(),0).getDate()}if(m<0){y--;m+=12}show('ageOut',`${y} years, ${m} months, ${d} days`)}
+function emiCalc(){let p=num(loan.value),r=num(rate.value)/1200,n=num(months.value);if(!p||!n)return show('emiOut','Enter loan amount and months.');let e=r? p*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1):p/n;show('emiOut','Monthly EMI: '+money(e)+' · Total: '+money(e*n))}
+function gstCalc(){let a=num(gstAmount.value),g=a*num(gstRate.value)/100;show('gstOut',`GST: ${money(g)} · Total: ${money(a+g)}`)}
+function discountCalc(){let p=num(dPrice.value),d=p*num(dPercent.value)/100;show('dOut',`You save ${money(d)} · Final price ${money(p-d)}`)}
+function simpleCalc(){let i=num(siP.value)*num(siR.value)*num(siT.value)/100;show('siOut',`Interest: ${money(i)} · Total: ${money(num(siP.value)+i)}`)}
+function compoundCalc(){let p=num(ciP.value),t=num(ciT.value),a=p*Math.pow(1+num(ciR.value)/100,t);show('ciOut',`Final amount: ${money(a)} · Interest: ${money(a-p)}`)}
+function dateDiff(){if(!dateA.value||!dateB.value)return show('dateOut','Select both dates.');show('dateOut',Math.abs(new Date(dateB.value)-new Date(dateA.value))/86400000+' days')}
+function addDate(){if(!baseDate.value)return show('addOut','Select a date.');let d=new Date(baseDate.value+'T00:00:00');d.setDate(d.getDate()+num(addDays.value));show('addOut',d.toLocaleDateString())}
+function wordCount(){let s=wordText.value.trim();show('wordOut',`${s?s.split(/\s+/).length:0} words`)}
+function charCount(){show('charOut',`${charText.value.length} characters · ${charText.value.replace(/\s/g,'').length} without spaces`)}
+function decodeUrl(){try{show('urlOut',decodeURIComponent(urlText.value))}catch(e){show('urlOut','Invalid encoded text.')}}
+function b64Encode(){try{show('b64Out',btoa(unescape(encodeURIComponent(b64Text.value))))}catch(e){show('b64Out','Could not encode text.')}}
+function b64Decode(){try{show('b64Out',decodeURIComponent(escape(atob(b64Text.value))))}catch(e){show('b64Out','Invalid Base64 text.')}}
+function makePassword(){let chars='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%&*';let len=Math.max(6,Math.min(64,num(passLen.value)||12)),a=new Uint32Array(len);crypto.getRandomValues(a);show('passOut',Array.from(a,x=>chars[x%chars.length]).join(''))}
+function makeQR(){let s=qrText.value.trim();if(!s)return show('qrOut','Enter text or a link.');qrOut.innerHTML='';let img=document.createElement('img');img.alt='QR code';img.width=180;img.height=180;img.src='https://api.qrserver.com/v1/create-qr-code/?size=180x180&data='+encodeURIComponent(s);qrOut.appendChild(img)}
+function lengthConvert(){let v=num(lenVal.value),f={m:1,km:1000,cm:.01,mi:1609.344};show('lenOut',(v*f[lenUnit.value]).toLocaleString()+' metres')}
+function weightConvert(){let v=num(wtVal.value),f={kg:1,g:.001,lb:.45359237};show('wtOut',(v*f[wtUnit.value]).toLocaleString()+' kg')}
+function tempConvert(){let v=num(tempVal.value);show('tempOut',tempUnit.value==='c'?((v*9/5)+32).toFixed(2)+' °F':((v-32)*5/9).toFixed(2)+' °C')}
+function averageCalc(){let a=avgVals.value.split(',').map(Number).filter(Number.isFinite);show('avgOut',a.length?(a.reduce((x,y)=>x+y,0)/a.length).toFixed(2):'Enter comma-separated numbers.')}
+function gcd(a,b){return b?gcd(b,a%b):Math.abs(a)}
+function ratioCalc(){let a=num(ratioA.value),b=num(ratioB.value);if(!a||!b)return show('ratioOut','Enter two non-zero numbers.');let g=gcd(a,b);show('ratioOut',(a/g)+':'+(b/g))}
+function romanCalc(){let n=Math.floor(num(romanVal.value));if(n<1||n>3999)return show('romanOut','Enter a whole number from 1 to 3999.');let vals=[[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']],s='';for(let [v,c] of vals)while(n>=v){s+=c;n-=v}show('romanOut',s)}
+function speakText(){if(!speechSynthesis)return show('noteOut','Speech is not supported in this browser.');let u=new SpeechSynthesisUtterance(speechText.value);speechSynthesis.speak(u)}
+function randomCalc(){let a=Math.ceil(num(randMin.value)),b=Math.floor(num(randMax.value));if(b<a)return show('randOut','Maximum must be greater than minimum.');show('randOut',Math.floor(Math.random()*(b-a+1))+a)}
+function filterTools(){let q=search.value.toLowerCase();document.querySelectorAll('.card').forEach(c=>c.style.display=c.dataset.name.includes(q)?'':'none')}
+</script>
+</body>
+</html>
